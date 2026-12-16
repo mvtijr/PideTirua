@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Vitae - Matías Espinoza Sáez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-accent: #0284c7;
+      --primary-accent-dark: #0369a1;
+      --primary-light: #f0f9ff;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --text-dark: #0f172a;
+      --bg-sidebar: #f8fafc;
+      --border-color: #e2e8f0;
+      --chip-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text-main);
+      line-height: 1.45;
+      font-size: 11.8px;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 0;
+    }
+
+    /* CONTENEDOR EXACTO A4 (210mm x 297mm) */
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 0 auto;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    /* BARRA LATERAL (DISTRIBUCIÓN ARMÓNICA DE ESPACIOS) */
+    .sidebar {
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 297mm;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-placeholder {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, #0284c7, #0f172a);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-meta .name-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .profile-meta .status-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--primary-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      font-weight: 800;
+      color: var(--text-dark);
+      border-bottom: 2px solid var(--primary-accent);
+      padding-bottom: 3px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--primary-accent);
+      flex-shrink: 0;
+    }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cert-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 3.5px solid var(--primary-accent);
+      padding: 7px 9px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .cert-name {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .cert-sub {
+      font-size: 9.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .skill-category {
+      margin-bottom: 4px;
+    }
+
+    .skill-cat-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 2.5px 6.5px;
+      border-radius: 4px;
+      font-size: 10.2px;
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .info-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 9.8px;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* CONTENIDO PRINCIPAL (DISTRIBUIDO PARA LLENAR LA HOJA PERFECTAMENTE) */
+    .main-content {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 297mm;
+    }
+
+    .header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .header .subtitle {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--primary-accent);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .profile-summary {
+      font-size: 11.5px;
+      color: var(--text-main);
+      text-align: justify;
+      line-height: 1.55;
+    }
+
+    /* EXPERIENCIA LABORAL */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exp-item {
+      position: relative;
+      padding-left: 14px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-accent);
+      border: 1.5px solid #ffffff;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-dark);
+    }
+
+    .exp-period {
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--primary-accent);
+      background: var(--primary-light);
+      padding: 1.5px 6.5px;
+      border-radius: 4px;
+      border: 1px solid #bae6fd;
+    }
+
+    .exp-company {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .exp-bullets {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 11px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .exp-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--primary-accent);
+      font-weight: bold;
+    }
+
+    /* EDUCACIÓN & MÉRITOS */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      padding: 9px 12px;
+      border-radius: 5px;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-dark);
+    }
+
+    .edu-inst {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .edu-year {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary-accent);
+      background: #e0f2fe;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* BOTÓN FLOTANTE / ACCIÓN */
+    .action-bar {
+      width: 210mm;
+      margin: 0 auto 12px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .action-btn {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #0369a1;
+    }
+
+    /* REGLAS ESTRICTAS DE IMPRESIÓN (1 SOLA PÁGINA A4) */
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .action-bar, .no-print {
+        display: none !important;
+      }
+
+      .page {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .sidebar, .main-content {
+        height: 297mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE ACCIÓN PARA GUARDAR COMO PDF -->
+  <div class="action-bar no-print">
+    <div>
+      <strong>Curriculum Vitae</strong> — Matías Espinoza Sáez (Equilibrado para 1 página completa)
+    </div>
+    <button class="action-btn" onclick="window.print()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <path d="M6 14h12v8H6z"/>
+      </svg>
+      Imprimir / Guardar en PDF
+    </button>
+  </div>
+
+  <div class="page">
+    <!-- COLUMNA IZQUIERDA: INFORMACIÓN Y HABILIDADES -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="profile-card">
+          <div class="avatar-placeholder">ME</div>
+          <div class="profile-meta">
+            <span class="name-tag">M. Espinoza S.</span>
+            <span class="status-tag">Ing. Telecomunicaciones</span>
+          </div>
+        </div>
+
+        <!-- CONTACTO -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Contacto</h3>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <a href="mailto:Matisaez.me@gmail.com">Matisaez.me@gmail.com</a>
+            </li>
+            <li class="contact-item">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <a href="tel:+56994761692">+56 9 9476 1692</a>
+            </li>
+            <li class="contact-item">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>Región del Biobío, Chile</span>
+            </li>
+            <li class="contact-item">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Licencia Conducir Clase B</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- CERTIFICACIONES -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Certificaciones</h3>
+          <div class="cert-item">
+            <div class="cert-name">CCNA (Cisco Certified Network Associate)</div>
+            <div class="cert-sub">Cisco Networking Academy / INACAP (2018 - 2022)</div>
+            <div style="font-size: 9.3px; color: #475569; margin-top: 3px;">
+              Routing, Switching, VLANs, IPv4/IPv6, ACLs y Seguridad de Red.
+            </div>
+          </div>
+        </section>
+
+        <!-- HABILIDADES TÉCNICAS -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Habilidades Técnicas</h3>
+          
+          <div class="skill-category">
+            <div class="skill-cat-title">Redes y Conectividad</div>
+            <div class="pill-list">
+              <span class="pill">Cisco IOS</span>
+              <span class="pill">Routing & Switching</span>
+              <span class="pill">VLANs / Trunking</span>
+              <span class="pill">DHCP / DNS / NAT</span>
+              <span class="pill">Cableado Estructurado</span>
+              <span class="pill">Enlaces Microondas/Fibra</span>
+              <span class="pill">Packet Tracer / Wireshark</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-cat-title">Soporte y Sistemas TI</div>
+            <div class="pill-list">
+              <span class="pill">Soporte Nivel 1 y 2</span>
+              <span class="pill">Windows & Linux OS</span>
+              <span class="pill">Mantenimiento HW/SW</span>
+              <span class="pill">Gestión de Periféricos</span>
+              <span class="pill">Office 365 & Herramientas TI</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- APTITUDES Y GESTIÓN -->
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Competencias Clave</h3>
+          <div class="pill-list">
+            <span class="pill">Diagnóstico y Resolución</span>
+            <span class="pill">Planificación Operativa</span>
+            <span class="pill">Atención a Usuarios</span>
+            <span class="pill">Trabajo en Equipo</span>
+            <span class="pill">Proactividad y Adaptabilidad</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- FOOTER DE SIDEBAR: IDIOMAS Y DISPONIBILIDAD -->
+      <div class="sidebar-footer">
+        <section class="sidebar-section">
+          <h3 class="sidebar-title">Idiomas</h3>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div class="lang-item">
+              <span>Español</span>
+              <span class="info-badge">Nativo</span>
+            </div>
+            <div class="lang-item">
+              <span>Inglés</span>
+              <span class="info-badge">Intermedio (B1)</span>
+            </div>
+            <span style="font-size: 9.3px; color: var(--text-muted);">Lectura fluida de documentación técnica</span>
+          </div>
+        </section>
+
+        <div style="background: #ffffff; border: 1px solid var(--border-color); padding: 6px 8px; border-radius: 4px; font-size: 9.8px; color: var(--text-muted); text-align: center;">
+          <strong style="color: var(--text-dark);">Disponibilidad:</strong> Inmediata | Jornada completa
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA: PERFIL, EXPERIENCIA Y EDUCACIÓN -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>Matías Espinoza Sáez</h1>
+        <div class="subtitle">Ingeniero en Telecomunicaciones, Conectividad y Redes</div>
+      </header>
+
+      <!-- PERFIL PROFESIONAL -->
+      <section>
+        <h2 class="section-title">Perfil Profesional</h2>
+        <p class="profile-summary">
+          Ingeniero en Telecomunicaciones, Conectividad y Redes con sólida formación técnica y experiencia práctica comprobada en administración de infraestructura tecnológica, gestión de enlaces institucionales y soporte a redes corporativas y educacionales. Especializado en el aseguramiento de la continuidad operativa, configuración de equipamiento Cisco, diagnóstico oportuno de fallas de conectividad y despliegue de soluciones informáticas. Profesional proactivo, metódico y con alto compromiso hacia la calidad de servicio y la resolución ágil de incidencias.
+        </p>
+      </section>
+
+      <!-- EXPERIENCIA LABORAL -->
+      <section>
+        <h2 class="section-title">Experiencia Laboral</h2>
+        <div class="experience-list">
+
+          <!-- ROL 1: 2026 Liceo Trapaqueante -->
+          <article class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Encargado de Enlaces e Informática</span>
+              <span class="exp-period">2026 - Presente</span>
+            </div>
+            <div class="exp-company">Liceo Trapaqueante</div>
+            <ul class="exp-bullets">
+              <li>Administración y supervisión integral de la infraestructura de conectividad, enlaces de internet institucional y redes internas (cableadas y Wi-Fi) del establecimiento.</li>
+              <li>Diagnóstico, resolución de incidentes y soporte técnico a laboratorios de computación, plataformas educativas, personal docente y administrativo.</li>
+              <li>Monitoreo continuo de la disponibilidad de red y coordinación de planes de mantenimiento preventivo y correctivo para todo el equipamiento TI.</li>
+            </ul>
+          </article>
+
+          <!-- ROL 2: 2023 CFT Biobío -->
+          <article class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Asistente Informático y de Servicios Generales</span>
+              <span class="exp-period">2023</span>
+            </div>
+            <div class="exp-company">Centro de Formación Técnica (CFT) Biobío</div>
+            <ul class="exp-bullets">
+              <li>Atención y resolución de requerimientos de soporte técnico para usuarios, docentes y estudiantes en plataformas institucionales y estaciones de trabajo.</li>
+              <li>Mantenimiento operativo, configuración y puesta en marcha de equipos cliente, sistemas de impresión y recursos tecnológicos audiovisuales.</li>
+              <li>Apoyo en la gestión operativa y logística de servicios generales vinculados al soporte de infraestructura tecnológica del campus.</li>
+            </ul>
+          </article>
+
+          <!-- ROL 3: 2022 Escuela Eloísa González -->
+          <article class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Encargado de Enlaces e Informática</span>
+              <span class="exp-period">2022</span>
+            </div>
+            <div class="exp-company">Escuela Eloísa González F-866</div>
+            <ul class="exp-bullets">
+              <li>Gestión del enlace del Centro de Innovación Mineduc (Red Enlaces), garantizando la conectividad ininterrumpida de aulas y oficinas administrativas.</li>
+              <li>Soporte técnico de primer y segundo nivel a computadores, periféricos y software educativo para profesores y estudiantes.</li>
+              <li>Optimización de la topología de red local (LAN) y configuración de equipos de comunicación para mayor estabilidad.</li>
+            </ul>
+          </article>
+
+          <!-- ROL 4: 2022 Municipalidad de Tirúa -->
+          <article class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Practicante de Telecomunicaciones e Informática</span>
+              <span class="exp-period">2022</span>
+            </div>
+            <div class="exp-company">Ilustre Municipalidad de Tirúa</div>
+            <ul class="exp-bullets">
+              <li>Colaboración activa en el soporte y mantenimiento de la red municipal y puestos de trabajo en diversas dependencias y direcciones.</li>
+              <li>Asistencia en la configuración de switches, puntos de acceso y verificación de tendidos de red y conectividad IP.</li>
+              <li>Atención eficiente a solicitudes de usuarios, asegurando la continuidad laboral del personal municipal.</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- EDUCACIÓN -->
+      <section>
+        <h2 class="section-title">Formación Académica</h2>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">Ingeniería en Telecomunicaciones, Conectividad y Redes</div>
+              <div class="edu-inst">INACAP (Instituto Nacional de Capacitación Profesional)</div>
+            </div>
+            <div class="edu-year">2018 - 2022</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

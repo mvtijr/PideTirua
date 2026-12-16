@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Hino 300 3D Preview</title>
+  <style>
+    body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 40%, #f8f9fc 0%, #e8edf5 70%, #d8dfea 100%); overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="assets/truck-hino300-builder.js"></script>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var view = params.get('view') || '34';
+    var opts = {
+      autoRotate: false,
+      fov: 28,
+      scaleFactor: 1.05,
+      initialDoorOpen: params.get('doors') === 'open'
+    };
+    if (view === 'front') { opts.startX = 9.0; opts.startY = 2.0; opts.startZ = 0.001; }
+    else if (view === 'left') { opts.startX = 0.25; opts.startY = 1.9; opts.startZ = 10.5; }
+    else if (view === 'right') { opts.startX = 0.25; opts.startY = 1.9; opts.startZ = -10.5; }
+    else if (view === '34') { opts.startX = 7.2; opts.startY = 2.4; opts.startZ = 6.2; }
+    else if (view === 'rear') { opts.startX = -7.5; opts.startY = 2.6; opts.startZ = 5.5; }
+    window.createHino300Truck3D(document.getElementById('c'), opts);
+  </script>
+</body>
+</html>
